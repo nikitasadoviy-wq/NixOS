@@ -22,9 +22,7 @@
         ./profiles/drivers/default.nix
         home-manager.nixosModules.home-manager
 
-        ({ lib, pkgs, ... }: {
-          imports = [ ];
-
+        ({ pkgs, ... }: {
           networking.hostName = "nord-vm";
           networking.networkmanager.enable = true;
 
@@ -81,9 +79,13 @@
             useGlobalPkgs = true;
             useUserPackages = true;
             users.nixos = {
-              imports = [ ./modules/home/terminal-ghostty.nix ];
+              imports = [
+                ./modules/home/terminal-ghostty.nix
+                ./modules/home/wm-hyprland.nix
+              ];
 
               nordRig.terminal.ghostty.enable = true;
+              nordRig.wm.hyprland.enable = true;
 
               home.username = "nixos";
               home.homeDirectory = "/home/nixos";
