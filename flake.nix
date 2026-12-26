@@ -34,8 +34,10 @@
             description = "NixOS user";
             extraGroups = [ "wheel" "networkmanager" "video" "audio" ];
             initialPassword = "nixos";
+            shell = pkgs.zsh;
           };
 
+          programs.zsh.enable = true;
           security.sudo.wheelNeedsPassword = false;
 
           boot.loader.systemd-boot.enable = true;
@@ -78,14 +80,16 @@
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
+
             users.nixos = {
               imports = [
-                ./modules/home/terminal-ghostty.nix
-                ./modules/home/wm-hyprland.nix
+                ./modules/home/default.nix
               ];
 
               nordRig.terminal.ghostty.enable = true;
               nordRig.wm.hyprland.enable = true;
+              nordRig.shell.zsh.enable = true;
+              nordRig.bar.noctalia.enable = true;
 
               home.username = "nixos";
               home.homeDirectory = "/home/nixos";
