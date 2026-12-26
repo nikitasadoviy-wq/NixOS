@@ -6,5 +6,6 @@
     ./wm-hyprland.nix
     ./shell.nix
     ./bar-shell.nix
+    ./dev-tools.nix
   ];
 }
